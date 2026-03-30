@@ -1,0 +1,66 @@
+{
+  "name": "blockchain_learning_manager",
+  "description": "Manage blockchain learning plan on GitHub. Add roadmap entries, notes, exercises, references, and push updates automatically.",
+  "version": "1.0.0",
+  "author": "Haoyu Ma",
+  "commands": [
+    {
+      "name": "add_learning_plan",
+      "description": "Add a new entry to roadmap.md and create/update module note in notes/ folder.",
+      "inputs": [
+        {"name": "date", "type": "string", "description": "YYYY-MM-DD"},
+        {"name": "module_name", "type": "string", "description": "Learning module name"},
+        {"name": "goal", "type": "string", "description": "Goal or outcome for this module"}
+      ],
+      "action": "append_to_roadmap_and_note"
+    },
+    {
+      "name": "add_note",
+      "description": "Add a note entry under a module note file.",
+      "inputs": [
+        {"name": "date", "type": "string", "description": "YYYY-MM-DD"},
+        {"name": "module_name", "type": "string", "description": "Learning module name"},
+        {"name": "content", "type": "string", "description": "Note content to append"}
+      ],
+      "action": "append_to_module_note"
+    },
+    {
+      "name": "add_exercise",
+      "description": "Add a code exercise under exercises/<module>/ folder.",
+      "inputs": [
+        {"name": "module_name", "type": "string", "description": "Learning module name"},
+        {"name": "exercise_title", "type": "string", "description": "Exercise description/title"},
+        {"name": "code_file_name", "type": "string", "description": "Code file name (e.g., example.sol)"},
+        {"name": "code_content", "type": "string", "description": "Code content"}
+      ],
+      "action": "create_exercise_file"
+    },
+    {
+      "name": "add_reference",
+      "description": "Add a reference to references/ folder with type and link.",
+      "inputs": [
+        {"name": "module_name", "type": "string", "description": "Learning module name"},
+        {"name": "reference_type", "type": "string", "description": "Type of reference: paper/video/tutorial"},
+        {"name": "title", "type": "string", "description": "Title of reference"},
+        {"name": "link", "type": "string", "description": "URL link"}
+      ],
+      "action": "append_to_references"
+    },
+    {
+      "name": "push_updates",
+      "description": "Add, commit, and push all changes to GitHub.",
+      "inputs": [
+        {"name": "module_name", "type": "string", "description": "Module name for commit message"},
+        {"name": "date", "type": "string", "description": "Date for commit message YYYY-MM-DD"}
+      ],
+      "action": "git_add_commit_push"
+    }
+  ],
+  "notes": [
+    "All roadmap entries are in roadmap.md using Markdown table format.",
+    "Module notes are stored as notes/01_module_name.md, notes appended at the end.",
+    "Exercises stored as exercises/module_name/code_file_name.",
+    "References stored in references/ folder, categorized by type.",
+    "Ensure git repo initialized and remote origin set before pushing."
+  ]
+}

@@ -1,12 +1,24 @@
-# Progress Log
+# 学习进度日志
 
-| Date | Topic | Status | Notes | Next Step |
+| 日期 | 主题 | 状态 | 说明 | 下一步 |
 | --- | --- | --- | --- | --- |
-| 2026-03-29 | Repository setup | Done | Initial Git repository structure created | Connect remote and push first commit |
+| 2026-03-29 | 仓库初始化 | 已完成 | 创建了仓库基础结构与首批文档 | 连接远程仓库并推送 |
+| 2026-03-29 | 仓库结构重整 | 已完成 | 仓库结构已按 `blockchain_learning_manager.json` 的约定调整完成 | 从 `roadmap.md` 开始逐步补齐模块笔记与练习 |
+| 2026-03-29 | 区块链基础 Day 1 | 已完成 | 阅读《Mastering Bitcoin》第 1-2 章和比特币白皮书，并完成第一个 Python `Block` 类练习 | 继续进入 Merkle Tree 学习与实现 |
+| 2026-03-30 | 区块链基础 Day 2 | 已完成 | 学习了 Merkle Tree 原理，并实现了能生成根哈希和验证单笔交易存在性的 Python 练习 | 将 Merkle root 与比特币区块头联系起来理解 |
+| 2026-03-30 | 区块链基础 Day 3 | 已完成 | 学习了 UTXO 与账户模型差异，并实现了一个能更新余额和记录交易的账户模型账本 | 再做一个简化版 UTXO 练习进行对照 |
 
-## Status Guide
+## 状态说明
 
-- `Planned`: not started yet
-- `In Progress`: actively studying
-- `Done`: completed current learning target
-- `Review`: revisit later for consolidation
+- `计划中`：尚未开始
+- `进行中`：正在学习或实现
+- `已完成`：当前目标已完成
+- `待复习`：需要后续回顾巩固
+
+## 当前主文件
+
+- 主路线图：`/roadmap.md`
+- 模块笔记：`/notes/`
+- 代码练习：`/exercises/`
+- 参考资料：`/references/`
+
